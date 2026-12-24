@@ -1,30 +1,43 @@
-# Intlayer showcase · Analog
+# Analog + Intlayer template
 
-Every Intlayer feature in an [Analog](https://analogjs.org) app (Angular, Vite
-and Nitro), in 19 locales, with `angular-intlayer`. Guide:
-[Intlayer with Analog](https://intlayer.org/doc/environment/analog).
+An Analog app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-## Commands
+[Live demo](https://analog.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/analog) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
+
+## Get started
 
 ```sh
-bun run dev        # Vite dev server on http://localhost:5173
-bun run build      # client, server and the pre-rendered pages, then ngc
-bun run preview    # the built Nitro server on http://localhost:4204
-bun run start      # the same server behind `intlayer live` (3004 → 4204)
+git clone https://github.com/aymericzip/intlayer-analog-template.git my-app
+cd my-app
+npm install
+npm run dev
 ```
 
-Set `VITE_SITE_URL` to the public origin before the build: it is the base of
-the canonical, `hreflang` and Open Graph URLs, of `sitemap.xml` and of
-`robots.txt`.
+Open <http://localhost:5173>.
 
-## How it is built
+## Make it yours
 
-| Concern                 | Where                                                                                                     |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| Locale routes           | `src/app/pages/index.page.ts` (`/`) and `[locale].page.ts` (`/fr`, `/he-IL`…)                             |
-| Localized `<head>`      | `routeMeta` (`utils/showcaseRouteMeta.ts`) and `utils/injectShowcaseLinks.ts`                             |
-| 404 page                | `[...not-found].page.ts`, plus unknown `/:locale` segments, in the language of the URL                    |
-| Pre-rendering           | `prerender.routes` in `vite.config.ts`: the 19 locale URLs, the sitemap and robots                        |
-| Sitemap with alternates | Nitro routes `src/server/routes/sitemap.xml.ts` and `robots.txt.ts`                                       |
-| Per-request locale      | `app.config.server.ts` gives each server render its own `IntlayerProvider`                                |
-| Compat adapters card    | `src/app/features/compat/` with `@intlayer/ngx-translate`; `ngxTranslateVitePlugin()` in `vite.config.ts` |
+| To                       | Do this                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Change a text            | Edit [`src/app/components/showcase.content.ts`](./src/app/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                           |
+| Translate missing texts  | `npx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                                     |
+| Edit texts in the page   | `npm run start:editor`, then open <http://localhost:8000>                                                                |
+
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
+
+## Why Intlayer
+
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
+- Teammates can edit texts directly in the page with the free visual editor.
+
+[Read more about Intlayer](https://intlayer.org/doc/why)
+
+## Going further
+
+- [Step-by-step guide](https://intlayer.org/doc/environment/analog)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
