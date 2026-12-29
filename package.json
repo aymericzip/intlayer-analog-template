@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build && npm run typecheck",
+    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy dist/analog/public -- node dist/analog/server/index.mjs",
     "dev": "vite",
     "preview": "PORT=4204 node dist/analog/server/index.mjs",
     "start": "intlayer live 3004:4204 --with 'PORT=4204 node dist/analog/server/index.mjs'",
